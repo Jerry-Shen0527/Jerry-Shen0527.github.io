@@ -49,7 +49,7 @@ education:
     date_end: 2021-06-30
 
 work:
-  - position: Intern
+  - position: Research Intern
     company_name: 'LightSpeed Studio, Tencent Games (Project UP)'
     date_start: 2026-10-01
 
