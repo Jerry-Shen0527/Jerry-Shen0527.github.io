@@ -51,6 +51,7 @@ education:
 work:
   - position: Intern
     company_name: Tencent
+    date_start: 2026-10-01
     summary: 'Project UP (青云计划)'
 
   - position: Research Intern
