@@ -1,0 +1,4 @@
+{{ if .IsHome }}
+  {{ $styles := resources.Get "css/home.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{ end }}

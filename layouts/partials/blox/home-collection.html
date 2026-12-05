@@ -1,0 +1,14 @@
+{{ $block := .wcBlock }}
+{{ $page := .wcPage }}
+{{ with $block.content.title }}
+<header class="home-section-heading">
+  <h2>{{ . | $page.RenderString }}</h2>
+  {{ with $block.content.text }}
+  <p>{{ . | $page.RenderString }}</p>
+  {{ end }}
+</header>
+{{ end }}
+
+{{ $content := merge $block.content (dict "title" "" "text" "") }}
+{{ $collection := merge $block (dict "content" $content) }}
+{{ partial "blox/collection.html" (dict "wcPage" $page "wcBlock" $collection) }}

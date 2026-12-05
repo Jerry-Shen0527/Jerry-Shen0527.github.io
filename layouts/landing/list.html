@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{ if .IsHome }}<main class="academic-home">{{ end }}
+  {{ partial "landing_page.html" . }}
+  {{ if .IsHome }}</main>{{ end }}
+{{ end }}

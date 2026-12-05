@@ -1,0 +1,394 @@
+body:has(.academic-home) {
+    --home-width: 58rem;
+    --home-gutter: 1.25rem;
+    --home-background: #fbfcfa;
+    --home-panel: #f2f5ef;
+    --home-text: #19251f;
+    --home-muted: #4c6056;
+    --home-accent: #20694f;
+    --home-border: #dbe4dd;
+    background: var(--home-background);
+    color: var(--home-text);
+}
+
+.dark body:has(.academic-home) {
+    --home-background: #151c19;
+    --home-panel: #1d2923;
+    --home-text: #ecf3ee;
+    --home-muted: #b3c3b9;
+    --home-accent: #94d7b6;
+    --home-border: #35473e;
+}
+
+body:has(.academic-home) #site-header {
+    background: var(--home-background);
+    border-bottom: 1px solid var(--home-border);
+    box-shadow: none;
+}
+
+body:has(.academic-home) .navbar {
+    width: min(100%, calc(var(--home-width) + 2 * var(--home-gutter)));
+    margin-inline: auto;
+    padding-inline: var(--home-gutter);
+}
+
+body:has(.academic-home) .navbar-brand {
+    color: var(--home-text);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+body:has(.academic-home) #nav-menu .nav-link {
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    font-weight: 550;
+    padding-inline: 0.5rem;
+}
+
+body:has(.academic-home) #nav-menu .nav-link:hover {
+    color: var(--home-accent);
+}
+
+@media (min-width: 1024px) {
+    body:has(.academic-home) #nav-menu {
+        gap: 0.25rem;
+        margin-inline-start: auto;
+    }
+
+    body:has(.academic-home) #nav-menu > li {
+        margin-inline: 0;
+    }
+}
+
+.academic-home {
+    width: min(calc(100% - 2 * var(--home-gutter)), var(--home-width));
+    margin-inline: auto;
+    line-height: 1.55;
+}
+
+.academic-home > section {
+    min-width: 0;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--home-border);
+    scroll-margin-top: 5rem;
+}
+
+.academic-home > #about {
+    padding-block: clamp(1.25rem, 4vw, 2.5rem);
+    border-top: 0;
+}
+
+.home-bio {
+    display: grid;
+    gap: clamp(1.25rem, 5vw, 3rem);
+    align-items: center;
+    border: 1px solid var(--home-border);
+    border-radius: 1rem;
+    padding: clamp(1rem, 3.5vw, 2.25rem);
+    background: var(--home-panel);
+}
+
+.home-profile {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.home-portrait {
+    display: block;
+    width: 7rem;
+    height: auto;
+    border-radius: 0.8rem;
+}
+
+.home-profile h1 {
+    margin: 0;
+    color: var(--home-text);
+    font-size: clamp(1.5rem, 1.1rem + 1.55vw, 2.15rem) !important;
+    font-weight: 720;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.home-role {
+    margin-top: 0.45rem;
+    color: var(--home-accent);
+    font-weight: 650;
+}
+
+.home-affiliation {
+    color: var(--home-muted);
+    font-size: 0.875rem;
+}
+
+.home-profile-links {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+}
+
+.home-profile-links a {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--home-border);
+    border-radius: 0.45rem;
+    background: var(--home-background);
+    color: var(--home-accent);
+}
+
+.home-profile-links a:hover {
+    border-color: var(--home-accent);
+}
+
+.home-profile-links svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.academic-home :is(.home-section-heading h2, .bio-text h2, #experience .w-full > h3) {
+    margin: 0;
+    color: var(--home-text);
+    font-size: 1.4rem !important;
+    font-weight: 690;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.home-bio-copy {
+    min-width: 0;
+    max-width: 64ch;
+    color: var(--home-text);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.bio-text p {
+    margin-block: 0.7rem 0;
+}
+
+.bio-text a {
+    color: var(--home-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.17em;
+}
+
+.home-section-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.7rem;
+}
+
+.home-section-heading p {
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+}
+
+.academic-home .blox-home-collection > .home-section-heading + div {
+    padding-inline: 0;
+}
+
+.academic-home .blox-home-collection .container {
+    max-width: none !important;
+}
+
+.academic-home .container:has(> .collection-card) {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.academic-home .collection-card {
+    column-gap: clamp(0.75rem, 3vw, 1.4rem);
+    padding: 0.65rem 0;
+}
+
+.academic-home .collection-card + .collection-card {
+    border-top: 1px solid var(--home-border);
+}
+
+.academic-home .collection-card-title {
+    color: var(--home-text);
+    font-size: 1rem;
+    font-weight: 670;
+    line-height: 1.3;
+}
+
+.academic-home .collection-card-title:is(:hover, :focus-visible) {
+    color: var(--home-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.academic-home :is(.collection-card-authors, .collection-card-meta, .collection-card-meta cite) {
+    color: var(--home-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.academic-home .collection-card-authors strong {
+    color: var(--home-text);
+    font-weight: 700;
+}
+
+.academic-home .collection-card-actions a {
+    padding: 0.17rem 0.55rem;
+    border: 1px solid var(--home-border);
+    border-radius: 0.35rem;
+    background: var(--home-panel);
+    color: var(--home-accent);
+    font-size: 0.775rem;
+    line-height: 1.4;
+}
+
+.academic-home .collection-card-actions a:hover {
+    border-color: var(--home-accent);
+}
+
+.academic-home .collection-citation-simple {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.55rem;
+    font-size: 0.925rem;
+    line-height: 1.4;
+}
+
+.academic-home .collection-citation-simple time {
+    color: var(--home-muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.55;
+}
+
+.academic-home .collection-citation-simple a {
+    color: var(--home-text);
+    font-weight: 550;
+    text-decoration: none;
+}
+
+.academic-home .collection-citation-simple a:hover {
+    color: var(--home-accent);
+    text-decoration: underline;
+}
+
+.academic-home #experience .max-w-prose {
+    max-width: none;
+}
+
+.academic-home #experience .max-w-prose > .flex {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    padding-inline: 0;
+}
+
+.academic-home #experience .w-full > h3 {
+    margin-bottom: 0.85rem;
+}
+
+.academic-home #experience ol.relative {
+    display: grid;
+    gap: 0.9rem;
+    border-color: var(--home-border);
+}
+
+.academic-home #experience ol.relative > li {
+    margin-bottom: 0;
+}
+
+.academic-home #experience ol.relative > li > h3 {
+    margin-bottom: 0.2rem;
+    color: var(--home-text);
+    font-size: 1rem !important;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.academic-home #experience ol.relative > li > :is(span.block, time) {
+    margin-bottom: 0;
+    color: var(--home-muted);
+    line-height: 1.4;
+}
+
+.academic-home #experience ol.relative > li > .prose {
+    margin-block: 0.25rem 0;
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.academic-home #experience ol.relative > li > .prose:empty {
+    display: none;
+}
+
+.academic-home #experience li > span:first-child {
+    background: var(--home-panel);
+    box-shadow: 0 0 0 4px var(--home-background);
+}
+
+.academic-home #experience li > span:first-child svg {
+    color: var(--home-accent);
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+body:has(.academic-home) .page-footer footer {
+    width: min(calc(100% - 2 * var(--home-gutter)), var(--home-width));
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--home-border);
+    color: var(--home-muted);
+    font-size: 0.8rem;
+}
+
+.academic-home a:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 0.15rem;
+}
+
+@media (min-width: 760px) {
+    .academic-home {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+
+    .academic-home > section {
+        grid-column: 1 / -1;
+    }
+
+    .academic-home > :is(#talks, #achievements) {
+        grid-column: auto;
+    }
+
+    .home-bio {
+        grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.7fr);
+    }
+
+    .academic-home #experience .max-w-prose > .flex {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+}
+
+@media (max-width: 759px) {
+    .home-profile:has(.home-portrait) {
+        grid-template-columns: clamp(4.75rem, 16vw, 6rem) minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .home-profile-links {
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 479px) {
+    .academic-home .collection-card-title {
+        font-size: 0.95rem;
+    }
+}

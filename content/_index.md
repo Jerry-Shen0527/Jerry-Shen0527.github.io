@@ -11,10 +11,6 @@ sections:
       title: Biography
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: admin
-    design:
-      spacing:
-        padding: ["20px", "0", "20px", "0"]
-      # css_style: "margin-bottom: 1.5rem !important; margin-top: 1.5rem !important;"
   # - block: skills
   #   content:
   #     title: Skills
@@ -68,12 +64,11 @@ sections:
   #     columns: '2'
 
 
-  - block: collection
+  - block: home-collection
     id: featured
     content:
       title: Publications
-      text: |-
-        <p class="text-sm text-gray-500 dark:text-gray-400 italic">*Joint first author &nbsp;&nbsp; †Corresponding author</p>
+      text: '*Joint first author · †Corresponding author'
       #   <div class="text-center -mt-2 mb-2">
       #     <a href="./publication/" class="inline-flex items-center px-4 py-1 text-s font-medium text-blue-600 dark:text-blue-400 bg-transparent border border-blue-600 dark:border-blue-400 rounded hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-200">
       #       See all Publications →
@@ -87,8 +82,6 @@ sections:
     design:
       view: card
       #columns: '2'
-      spacing:
-        padding: ["0", "0", "20px", "0"]
 
 #  - block: collection
 #    content:
@@ -101,7 +94,7 @@ sections:
 #      columns: '2'
 #      view: citation
 
-  - block: collection
+  - block: home-collection
     id: projects
     content:
       title: Projects
@@ -111,8 +104,6 @@ sections:
     design:
       columns: '2'
       view: card
-      spacing:
-        padding: ["20px", "0", "20px", "0"]
   #     # # Default filter index (e.g. 0 corresponds to the first `filter_button` instance below).
   #     # default_button_index: 0
   #     # # Filter toolbar (optional).
@@ -141,7 +132,7 @@ sections:
   # #       {{< gallery album="demo" >}}
   # #   design:
   # #     columns: '1'
-  - block: collection
+  - block: home-collection
     id: talks
     content:
       title: Recent & Upcoming Talks
@@ -151,8 +142,6 @@ sections:
     design:
       columns: '1'
       view: citation
-      spacing:
-        padding: ["20px", "0", "20px", "0"]
 
   # - block: collection
   #   id: posts
@@ -189,7 +178,7 @@ sections:
   #   design:
   #     columns: '2'
 
-  - block: collection
+  - block: home-collection
     id: achievements
     content:
       title: Awards
@@ -199,8 +188,6 @@ sections:
     design:
       view: citation
       columns: '2'
-      spacing:
-        padding: ["20px", "0", "20px", "0"]
        
 
   - block: experience
@@ -209,8 +196,6 @@ sections:
       title: Experience
     design:
       columns: '0'
-      spacing:
-        padding: ["20px", "0", "20px", "0"]
 
   # - block: cta-card
   #   id: contact

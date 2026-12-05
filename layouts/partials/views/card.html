@@ -25,12 +25,12 @@
     <a class="collection-card-title text-primary-700 dark:text-primary-200 font-semibold" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a>
 
     {{ with $item.Params.authors }}
-    <p class="text-sm leading-tight font-medium text-gray-700 dark:text-gray-300">
+    <p class="collection-card-authors text-sm leading-tight font-medium text-gray-700 dark:text-gray-300">
       {{ partial "views/author-names.html" . }}
     </p>
     {{ end }}
 
-    <p class="text-sm leading-tight text-gray-500 dark:text-gray-400">
+    <p class="collection-card-meta text-sm leading-tight text-gray-500 dark:text-gray-400">
       {{ with $item.Params.publication }}
       <cite class="italic text-gray-600 dark:text-gray-400">{{ . | markdownify }}</cite>
       {{ end }}
