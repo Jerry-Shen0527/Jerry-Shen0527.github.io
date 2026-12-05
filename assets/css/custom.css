@@ -116,3 +116,29 @@ article main .group img.rounded-full {
     display: none !important;
 }
 
+/* Stretch the title link over the card while keeping resource links independent. */
+.collection-card {
+    position: relative;
+}
+
+.collection-card-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.collection-card-title:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.collection-card-actions a {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .collection-card:has(.collection-card-title:hover) img {
+        transform: scale(1.1);
+    }
+}

@@ -7,34 +7,22 @@
   {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
 {{ end }}
 
-<div class="mb-6">
-  <p class="text-base text-gray-900 dark:text-gray-100 mb-1">
-    {{ if $item.Params.authors }}
-      {{ $authorLinks := slice }}
-      {{ range $item.Params.authors }}
-        {{ if eq . "admin" }}
-          {{ $authorLinks = $authorLinks | append "<strong>Pengfei Shen</strong>" }}
-        {{ else if (strings.Contains . "admin") }}
-          {{ $cleanAuthor := . | replaceRE "admin" "Pengfei Shen" | replaceRE "\\^[0-9,]+\\^" "" }}
-          {{ $authorLinks = $authorLinks | append (printf "<strong>%s</strong>" $cleanAuthor) }}
-        {{ else }}
-          {{ $cleanAuthor := . | replaceRE "\\^[0-9,]+\\^" "" }}
-          {{ $authorLinks = $authorLinks | append $cleanAuthor }}
-        {{ end }}
-      {{ end }}
-      {{ delimit $authorLinks ", " | safeHTML }}
+<div>
+  <p class="text-base text-gray-900 dark:text-gray-100">
+    {{ with $item.Params.authors }}
+      {{ partial "views/author-names.html" . }}
     {{ end }}
     ({{ $item.Date.Format "2006" }}). 
     <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="text-gray-900 dark:text-gray-100 hover:text-primary-600 dark:hover:text-primary-400 underline">
       {{ $item.Title }}
-    </a>.
+    </a>{{ if $item.Params.publication }}.{{ end }}
     {{ if $item.Params.publication }}
       <em>{{ $item.Params.publication | markdownify }}</em>.
     {{ end }}
   </p>
   
   {{ if or $item.Params.url_pdf $item.Params.external_link $item.Params.url_code $item.Params.url_video }}
-  <p class="text-sm">
+  <p class="mt-1 text-sm">
     {{ if $item.Params.url_pdf }}
     <a href="{{ $item.Params.url_pdf }}" target="_blank" rel="noopener" class="text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 mr-3">
       📄 PDF

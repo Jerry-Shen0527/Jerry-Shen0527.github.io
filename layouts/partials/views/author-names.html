@@ -1,0 +1,9 @@
+{{- range $index, $value := . -}}
+  {{- if $index }}, {{ end -}}
+  {{- $author := partial "functions/parse-author.html" $value -}}
+  {{- if $author.isOwner -}}
+    <strong>{{ $author.name }}{{ $author.markers }}</strong>
+  {{- else -}}
+    {{- $author.name }}{{ $author.markers -}}
+  {{- end -}}
+{{- end -}}

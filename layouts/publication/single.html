@@ -1,4 +1,10 @@
 {{ define "main" }}
+{{ $authors := slice }}
+{{ range .Params.authors }}
+  {{ $authors = $authors | append (partial "functions/parse-author.html" .) }}
+{{ end }}
+
+<main>
 <!-- Header Section - Title with Content Width -->
 <header class="mb-12 text-center w-full py-4">
   <!-- Title container: same width as content -->
@@ -16,40 +22,30 @@
     
     
     <!-- Authors -->
-    {{ if .Params.authors }}
+    {{ if $authors }}
     <div class="mb-6">
       <div class="text-lg md:text-xl lg:text-2xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-5xl mx-auto px-2 font-semibold">
-        {{ $authorLinks := slice }}
-        {{ range .Params.authors }}
-          {{ $authorName := . }}
-          {{ if eq . "admin" }}
-            {{ $authorName = "Pengfei Shen" }}
-            {{ $authorPage := site.GetPage "/authors/admin" }}
-            {{ if and $authorPage $authorPage.Params.external_link }}
-              {{ $authorLinks = $authorLinks | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 dark:text-primary-400 hover:underline\">%s</a>" $authorPage.Params.external_link $authorName) }}
-            {{ else }}
-              {{ $authorLinks = $authorLinks | append $authorName }}
-            {{ end }}
-          {{ else if (strings.Contains . "admin") }}
-            {{ $authorName = . | replaceRE "admin" "Pengfei Shen" | replaceRE "\\^([0-9,]+)\\^" "<sup>$1</sup>" | safeHTML }}
-            {{ $authorPage := site.GetPage "/authors/admin" }}
-            {{ if and $authorPage $authorPage.Params.external_link }}
-              {{ $authorLinks = $authorLinks | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 dark:text-primary-400 hover:underline\">%s</a>" $authorPage.Params.external_link $authorName) }}
-            {{ else }}
-              {{ $authorLinks = $authorLinks | append $authorName }}
-            {{ end }}
-          {{ else }}
-            {{ $authorName = . | replaceRE "\\^([0-9,]+)\\^" "<sup>$1</sup>" | safeHTML }}
-            {{ $cleanAuthorForPage := . | replaceRE "\\^[0-9,]+\\^" "" | replaceRE "\\*$" "" | replaceRE "†" "" | lower | replaceRE " " "-" }}
-            {{ $authorPage := site.GetPage (printf "/authors/%s" $cleanAuthorForPage) }}
-            {{ if and $authorPage $authorPage.Params.external_link }}
-              {{ $authorLinks = $authorLinks | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 dark:text-primary-400 hover:underline\">%s</a>" $authorPage.Params.external_link $authorName) }}
-            {{ else }}
-              {{ $authorLinks = $authorLinks | append $authorName }}
-            {{ end }}
-          {{ end }}
-        {{ end }}
-        <p class="mb-2">{{ delimit $authorLinks ", " | safeHTML }}</p>
+        {{ $hasJoint := false }}
+        {{ $hasCorr := false }}
+        <p class="mb-2">
+          {{- range $index, $author := $authors -}}
+            {{- if $index }}, {{ end -}}
+            {{- $profile := site.GetPage $author.profilePath -}}
+            {{- $url := "" -}}
+            {{- with $profile -}}
+              {{- $url = .Params.external_link -}}
+            {{- end -}}
+            {{- if $url -}}
+              <a href="{{ $url }}" target="_blank" rel="noopener" class="text-primary-600 dark:text-primary-400 hover:underline">
+            {{- end -}}
+            {{- $author.name -}}
+            {{- with $author.affiliations }}<sup>{{ . }}</sup>{{ end -}}
+            {{- $author.markers -}}
+            {{- if $url }}</a>{{ end -}}
+            {{- if strings.Contains $author.markers "*" }}{{ $hasJoint = true }}{{ end -}}
+            {{- if strings.Contains $author.markers "†" }}{{ $hasCorr = true }}{{ end -}}
+          {{- end -}}
+        </p>
         
         <!-- Author affiliations and notes -->
         {{ if .Params.author_affiliations }}
@@ -60,18 +56,11 @@
         </div>
         {{ end }}
         
-        {{ $hasJoint := false }}
-        {{ $hasCorr := false }}
-        {{ range .Params.authors }}
-          {{ if strings.Contains . "*" }}{{ $hasJoint = true }}{{ end }}
-          {{ if strings.Contains . "†" }}{{ $hasCorr = true }}{{ end }}
-        {{ end }}
         {{ if or $hasJoint $hasCorr }}
         <div class="text-sm text-gray-600 dark:text-gray-400 mt-4 italic font-normal">
-          {{ $notes := slice }}
-          {{ if $hasJoint }}{{ $notes = $notes | append "*Joint first author" }}{{ end }}
-          {{ if $hasCorr }}{{ $notes = $notes | append "†Corresponding author" }}{{ end }}
-          {{ delimit $notes "&nbsp;&nbsp;" | safeHTML }}
+          {{ if $hasJoint }}*Joint first author{{ end }}
+          {{ if and $hasJoint $hasCorr }}&nbsp;&nbsp;{{ end }}
+          {{ if $hasCorr }}†Corresponding author{{ end }}
         </div>
         {{ end }}
       </div>
@@ -129,11 +118,11 @@
 </article>
 
 <!-- Featured Image (outside of article container) -->
-{{ $featured := .Resources.GetMatch "featured.*" }}
+{{ $featured := (.Resources.ByType "image").GetMatch "featured.*" }}
 {{ if $featured }}
 <div class="mb-8 w-full max-w-5xl mx-auto px-4">
   <div class="w-full mb-4">
-    <img src="{{ $featured.RelPermalink }}" alt="{{ .Title }}" class="w-full h-auto rounded-lg shadow-lg">
+    <img src="{{ $featured.RelPermalink }}" alt="{{ .Title }}" width="{{ $featured.Width }}" height="{{ $featured.Height }}" class="w-full h-auto rounded-lg shadow-lg">
   </div>
   {{ if .Params.featured_caption }}
   <div class="max-w-4xl mx-auto">
@@ -187,49 +176,49 @@
     <div class="container mx-auto">
       <div class="bibtex-header flex items-center justify-between mb-4">
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">BibTeX</h2>
-        <button class="copy-bibtex-btn inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <button type="button" class="copy-bibtex-btn inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors" title="Copy BibTeX to clipboard">
           <svg class="w-4 h-4 mr-2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
             <path fill="currentColor" d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"></path>
           </svg>
-          <span class="copy-text">Copy</span>
+          <span class="copy-text" aria-live="polite">Copy</span>
         </button>
       </div>
       <div class="bg-gray-100 dark:bg-gray-900 rounded-lg p-4">
-        <pre id="bibtex-code" class="text-sm text-gray-800 dark:text-gray-100 text-left overflow-x-auto" style="white-space: pre-wrap; tab-size: 4;"><code>{{ if .Params.custom_citation }}{{ .Params.custom_citation }}{{ else }}{{ $citationType := .Params.citation_type | default "article" }}@{{ $citationType }}{{ "{" }}{{ .Title | replaceRE "[^a-zA-Z0-9]" "" | lower }},
+        {{/* A code child would trigger the theme's separate copy button. */}}
+        <pre id="bibtex-code" class="text-sm text-gray-800 dark:text-gray-100 text-left overflow-x-auto" style="white-space: pre-wrap; tab-size: 4;">{{ if .Params.custom_citation }}{{ .Params.custom_citation }}{{ else }}{{ $citationType := .Params.citation_type | default "article" }}@{{ $citationType }}{{ "{" }}{{ .Title | replaceRE "[^a-zA-Z0-9]" "" | lower }},
     title={{ "{" }}{{ .Title }}{{ "}" }},
-    author={{ "{" }}{{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ $cleanAuthor := $author | replaceRE "\\*$" "" | replaceRE "\\^[0-9,]+\\^" "" | replaceRE "†" "" | replaceRE "_[0-9]+_" "" | replaceRE "~[0-9]+~" "" }}{{ if eq $cleanAuthor "admin" }}Pengfei Shen{{ else }}{{ $cleanAuthor }}{{ end }}{{ end }}{{ "}" }},
+    author={{ "{" }}{{ range $i, $author := $authors }}{{ if $i }} and {{ end }}{{ $author.name | replaceRE "_[0-9]+_|~[0-9]+~" "" }}{{ end }}{{ "}" }},
     year={{ "{" }}{{ .Date.Year }}{{ "}" }},{{ if .Params.publication_short }}{{ if eq $citationType "inproceedings" }}
     booktitle={{ "{" }}{{ .Params.publication_short }}{{ "}" }},{{ else }}
     journal={{ "{" }}{{ .Params.publication_short }}{{ "}" }},{{ end }}{{ end }}
-{{ "}" }}{{ end }}</code></pre>
+{{ "}" }}{{ end }}</pre>
       </div>
     </div>
   </section>
 
   <script>
-  function copyBibTeX() {
+  {
     const bibtexCode = document.getElementById('bibtex-code');
-    const range = document.createRange();
-    range.selectNode(bibtexCode);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    
-    try {
-      document.execCommand('copy');
-      const button = document.querySelector('.copy-bibtex-btn .copy-text');
-      const originalText = button.textContent;
-      button.textContent = 'Copied!';
-      setTimeout(() => {
-        button.textContent = originalText;
+    const button = document.querySelector('.copy-bibtex-btn');
+    const label = button.querySelector('.copy-text');
+    let resetLabel;
+
+    button.addEventListener('click', async () => {
+      clearTimeout(resetLabel);
+      try {
+        await navigator.clipboard.writeText(bibtexCode.textContent);
+        label.textContent = 'Copied!';
+      } catch {
+        label.textContent = 'Copy failed';
+      }
+      resetLabel = setTimeout(() => {
+        label.textContent = 'Copy';
       }, 2000);
-    } catch (err) {
-      console.error('Failed to copy: ', err);
-    }
-    
-    window.getSelection().removeAllRanges();
+    });
   }
   </script>
   {{ end }}
 </div>
 </div>
+</main>
 {{ end }}

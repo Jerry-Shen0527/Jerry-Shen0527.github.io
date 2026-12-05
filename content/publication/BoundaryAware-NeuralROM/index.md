@@ -6,7 +6,7 @@ date: 2026-07-19
 
 publication_types: ["article-conference"]
 publication_short: "SIGGRAPH 2026 Conference Papers"
-publication: '*ACM SIGGRAPH Conference Papers 2026*'
+publication: '*Proceedings of the SIGGRAPH 2026 Conference Papers*'
 venue: 'ACM SIGGRAPH 2026'
 url_pdf: 'https://doi.org/10.1145/3799902.3811153'
 doi: '10.1145/3799902.3811153'

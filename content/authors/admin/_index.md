@@ -78,8 +78,10 @@ profiles:
     label: E-mail Me
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=02yniQsAAAAJ
+    label: Google Scholar
   - icon: brands/github
     url: https://github.com/Jerry-Shen0527
+    label: GitHub
 ---
 
 ## About Me

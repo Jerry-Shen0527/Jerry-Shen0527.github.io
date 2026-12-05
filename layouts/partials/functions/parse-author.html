@@ -1,0 +1,17 @@
+{{- $affiliationPattern := "\\^([0-9,]+)\\^" -}}
+{{- $affiliations := "" -}}
+{{- with findRESubmatch $affiliationPattern . 1 -}}
+  {{- $affiliations = index . 0 1 -}}
+{{- end -}}
+{{- $author := replaceRE $affiliationPattern "" . -}}
+{{- $markers := delimit (findRE "[*†]+$" $author) "" -}}
+{{- $name := replaceRE "[*†]+$" "" $author -}}
+{{- $isOwner := eq $name "admin" -}}
+{{- $profilePath := printf "/authors/%s" (lower $name | replaceRE " " "-") -}}
+{{- if $isOwner -}}
+  {{- $name = site.Title -}}
+  {{- with site.GetPage $profilePath -}}
+    {{- $name = .Title -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "name" $name "affiliations" $affiliations "markers" $markers "isOwner" $isOwner "profilePath" $profilePath) -}}
