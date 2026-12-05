@@ -11,10 +11,10 @@
 
 <article class="collection-card">
   {{ with $resource }}
-  <div class="collection-card-thumbnail bg-gray-100 dark:bg-gray-800">
+  <div class="collection-card-thumbnail">
     {{ $image := . }}
     {{ if not (in (slice "gif" "svg+xml") .MediaType.SubType) }}
-      {{ $image = .Fit "384x216 webp" }}
+      {{ $image = .Fit "448x224 webp" }}
     {{ end }}
     <img loading="lazy" src="{{ $image.RelPermalink }}" alt=""
          {{ if ne $image.MediaType.SubType "svg+xml" }}width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>

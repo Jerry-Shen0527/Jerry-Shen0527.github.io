@@ -20,7 +20,7 @@ superuser: true
 highlight_name: true
 
 # Role/position/tagline
-role: PhD Student
+role: PhD Candidate
 
 # Organizations/Affiliations to display in Biography blox
 organizations:
@@ -49,6 +49,10 @@ education:
     date_end: 2021-06-30
 
 work:
+  - position: Intern
+    company_name: Tencent
+    summary: 'Project UP (青云计划)'
+
   - position: Research Intern
     company_name: Tencent Games
     company_url: ''
@@ -86,4 +90,4 @@ profiles:
 
 ## About Me
 
-I am currently a second year PhD student at [WeLight Lab](https://hku.welight.fun/) at [the University of Hong Kong](https://www.hku.hk/), advised by Prof. [Evan Peng](https://www.eee.hku.hk/~evanpeng/). Previously to that, I did my Master study at [Geometry Computing Lab](http://gcl.ustc.edu.cn/) of [USTC](https://www.ustc.edu.cn/), advised by Prof. [Ligang Liu](http://staff.ustc.edu.cn/~lgliu/) and Prof. [Beibei Wang](https://wangningbei.github.io/). My research interest lies in computer graphics and computational imaging. I am looking to combine computer graphics techniques with computational holography to create algorithms for the next generation display equipments.
+I am a third-year PhD candidate at [WeLight Lab](https://hku.welight.fun/) at [the University of Hong Kong](https://www.hku.hk/), advised by Prof. [Evan Peng](https://www.eee.hku.hk/~evanpeng/). I am also interning at Tencent through Project UP (青云计划). Previously to that, I did my Master study at [Geometry Computing Lab](http://gcl.ustc.edu.cn/) of [USTC](https://www.ustc.edu.cn/), advised by Prof. [Ligang Liu](http://staff.ustc.edu.cn/~lgliu/) and Prof. [Beibei Wang](https://wangningbei.github.io/). My research interest lies in computer graphics and computational imaging. I am looking to combine computer graphics techniques with computational holography to create algorithms for the next generation display equipments.

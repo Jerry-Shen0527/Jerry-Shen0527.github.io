@@ -126,11 +126,11 @@ article main .group img.rounded-full {
 }
 
 .collection-card:has(.collection-card-thumbnail) {
-    grid-template-columns: clamp(4.5rem, 27%, 12rem) minmax(0, 1fr);
+    grid-template-columns: clamp(4.5rem, 30%, 14rem) minmax(0, 1fr);
 }
 
 .collection-card-thumbnail {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
     border-radius: 0.25rem;
     overflow: hidden;
 }
