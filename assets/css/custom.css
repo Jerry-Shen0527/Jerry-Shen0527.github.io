@@ -116,11 +116,43 @@ article main .group img.rounded-full {
     display: none !important;
 }
 
-/* Stretch the title link over the card while keeping resource links independent. */
 .collection-card {
     position: relative;
+    display: grid;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    overflow-wrap: anywhere;
 }
 
+.collection-card:has(.collection-card-thumbnail) {
+    grid-template-columns: clamp(4.5rem, 27%, 12rem) minmax(0, 1fr);
+}
+
+.collection-card-thumbnail {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.collection-card-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.collection-card-title {
+    line-height: 1.25;
+}
+
+@media (max-width: 639px) {
+    .collection-card {
+        align-items: start;
+    }
+}
+
+/* Stretch the title link over the card while keeping resource links independent. */
 .collection-card-title::after {
     content: "";
     position: absolute;
@@ -129,16 +161,10 @@ article main .group img.rounded-full {
 
 .collection-card-title:focus-visible::after {
     outline: 2px solid currentColor;
-    outline-offset: 2px;
+    outline-offset: -2px;
 }
 
 .collection-card-actions a {
     position: relative;
     z-index: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .collection-card:has(.collection-card-title:hover) img {
-        transform: scale(1.1);
-    }
 }

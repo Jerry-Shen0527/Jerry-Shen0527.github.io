@@ -71,7 +71,7 @@
     {{ if .Params.publication }}
     <div class="mb-10">
       <p class="text-xl md:text-2xl font-semibold text-primary-700 dark:text-primary-300">
-        {{ .Params.publication | markdownify }}
+        <cite class="italic">{{ .Params.publication | markdownify }}</cite>{{ with .Params.publication_details }}, {{ . }}{{ end }}
       </p>
     </div>
     {{ end }}

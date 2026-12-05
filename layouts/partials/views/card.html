@@ -8,69 +8,66 @@
 {{ end }}
 
 {{ $resource := partial "functions/get_featured_image.html" $item }}
-{{ $anchor := $item.Params.image.focal_point | default "Center" }}
 
-<article class="collection-card mb-5">
-  <div class="md:flex">
-    <div class="md:flex-shrink-0 md:w-48 h-48 overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-      {{ with $resource }}
-        {{ $image := .Fill (printf "192x192 %s" $anchor) }}
-        {{ if ne $image.MediaType.SubType "gif" }}{{ $image = $image.Process "webp" }}{{ end }}
-      <img class="w-full h-full object-cover transition duration-500" loading="lazy" src="{{ $image.RelPermalink }}" height="{{ $image.Height }}" width="{{ $image.Width }}" alt="">
-      {{ else }}
-      <div class="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-        <span class="text-gray-400 dark:text-gray-500 text-sm">No Image</span>
-      </div>
-      {{end}}
-    </div>
-    <div class="px-8 pt-4 pb-8 flex items-start justify-start">
-      <div>
-        <a class="collection-card-title tracking-wide text-md text-primary-700 dark:text-primary-200 font-semibold" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a>
-        
-        {{ if $item.Params.authors }}
-        <p class="block mt-1 text-sm leading-tight font-medium text-gray-700 dark:text-gray-300">
-          {{ partial "views/author-names.html" $item.Params.authors }}
-        </p>
-        {{ end }}
-        
-        {{ if $item.Params.publication }}
-        <p class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
-          {{ $item.Params.publication | markdownify }}
-        </p>
-        {{ end }}
-        
-        <p class="mt-2 text-gray-500 dark:text-gray-400 text-sm">
+<article class="collection-card">
+  {{ with $resource }}
+  <div class="collection-card-thumbnail bg-gray-100 dark:bg-gray-800">
+    {{ $image := . }}
+    {{ if not (in (slice "gif" "svg+xml") .MediaType.SubType) }}
+      {{ $image = .Fit "384x216 webp" }}
+    {{ end }}
+    <img loading="lazy" src="{{ $image.RelPermalink }}" alt=""
+         {{ if ne $image.MediaType.SubType "svg+xml" }}width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>
+  </div>
+  {{ end }}
+
+  <div class="flex flex-col gap-1">
+    <a class="collection-card-title text-primary-700 dark:text-primary-200 font-semibold" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a>
+
+    {{ with $item.Params.authors }}
+    <p class="text-sm leading-tight font-medium text-gray-700 dark:text-gray-300">
+      {{ partial "views/author-names.html" . }}
+    </p>
+    {{ end }}
+
+    <p class="text-sm leading-tight text-gray-500 dark:text-gray-400">
+      {{ with $item.Params.publication }}
+      <cite class="italic text-gray-600 dark:text-gray-400">{{ . | markdownify }}</cite>
+      {{ end }}
+      <span class="whitespace-nowrap">
+        {{ if $item.Params.publication }}<span aria-hidden="true">·</span>{{ end }}
+        <time datetime="{{ $item.Date.Format "2006-01-02" }}">
           {{- $item.Date | time.Format (site.Params.locale.date_format | default ":date_long") -}}
-        </p>
-        
-        {{ if or $item.Params.url_pdf $item.Params.external_link $item.Params.url_code $item.Params.url_video }}
-        <div class="collection-card-actions mt-3 flex flex-wrap gap-2">
-          {{ if $item.Params.url_pdf }}
-          <a href="{{ $item.Params.url_pdf }}" target="_blank" rel="noopener" aria-label="Paper for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors">
-            Paper
-          </a>
-          {{ end }}
-          
-          {{ if $item.Params.external_link }}
-          <a href="{{ $item.Params.external_link }}" target="_blank" rel="noopener" aria-label="Link for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-800 transition-colors">
-            Link
-          </a>
-          {{ end }}
-          
-          {{ if $item.Params.url_code }}
-          <a href="{{ $item.Params.url_code }}" target="_blank" rel="noopener" aria-label="Code for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
-            Code
-          </a>
-          {{ end }}
-          
-          {{ if $item.Params.url_video }}
-          <a href="{{ $item.Params.url_video }}" target="_blank" rel="noopener" aria-label="Video for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-800 transition-colors">
-            Video
-          </a>
-          {{ end }}
-        </div>
-        {{ end }}
-      </div>
+        </time>
+      </span>
+    </p>
+
+    {{ if or $item.Params.url_pdf $item.Params.external_link $item.Params.url_code $item.Params.url_video }}
+    <div class="collection-card-actions flex flex-wrap gap-2">
+      {{ if $item.Params.url_pdf }}
+      <a href="{{ $item.Params.url_pdf }}" target="_blank" rel="noopener" aria-label="Paper for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors">
+        Paper
+      </a>
+      {{ end }}
+
+      {{ if $item.Params.external_link }}
+      <a href="{{ $item.Params.external_link }}" target="_blank" rel="noopener" aria-label="Link for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 hover:bg-green-200 dark:hover:bg-green-800 transition-colors">
+        Link
+      </a>
+      {{ end }}
+
+      {{ if $item.Params.url_code }}
+      <a href="{{ $item.Params.url_code }}" target="_blank" rel="noopener" aria-label="Code for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+        Code
+      </a>
+      {{ end }}
+
+      {{ if $item.Params.url_video }}
+      <a href="{{ $item.Params.url_video }}" target="_blank" rel="noopener" aria-label="Video for {{ $item.Title }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-800 transition-colors">
+        Video
+      </a>
+      {{ end }}
     </div>
+    {{ end }}
   </div>
 </article>
