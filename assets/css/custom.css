@@ -178,3 +178,7 @@ article main .group img.rounded-full {
     position: relative;
     z-index: 1;
 }
+
+.page-footer .footer-license-icons {
+    display: none;
+}
