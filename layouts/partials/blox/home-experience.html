@@ -1,0 +1,54 @@
+{{ $page := .wcPage }}
+{{ $username := .wcBlock.content.username | default "admin" }}
+{{ $profile := site.GetPage (printf "/authors/%s" $username) }}
+{{ if not $profile }}
+  {{ errorf "Could not find the profile for the Experience block: %s" $username }}
+{{ end }}
+{{ $groups := slice
+  (dict "title" (i18n "experience" | default "Experience") "entries" $profile.Params.work)
+  (dict "title" (i18n "education" | default "Education") "entries" $profile.Params.education)
+}}
+
+<div class="home-timeline-grid">
+  {{ range $group := $groups }}
+  {{ with $group.entries }}
+  <section class="home-timeline">
+    <h2>{{ $group.title }}</h2>
+    <ol class="home-timeline-list">
+      {{ range . }}
+      <li class="home-timeline-item">
+        <div class="home-timeline-logo{{ if .logo_on_dark }} home-timeline-logo-dark{{ end }}" aria-hidden="true">
+          {{ with .logo }}
+            {{ $logo := resources.Get (path.Join "media" .) }}
+            {{ with $logo }}
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">
+            {{ else }}
+              {{ errorf "Could not find the organization logo: %s" . }}
+            {{ end }}
+          {{ end }}
+        </div>
+        <div>
+          <h3>{{ or .position .area }}</h3>
+          <p>{{ or .company_name .institution }}</p>
+          <p class="home-timeline-date">
+            {{ with .date_start }}<time datetime="{{ (time .).Format "2006-01-02" }}">{{ time . | time.Format "January 2006" }}</time> –{{ end }}
+            {{ with .date_end }}
+              <time datetime="{{ (time .).Format "2006-01-02" }}">{{ time . | time.Format "January 2006" }}</time>
+            {{ else }}
+              {{ i18n "present" | default "Present" }}
+            {{ end }}
+          </p>
+          {{ with .summary }}
+          <div class="home-timeline-summary">{{ . | $page.RenderString }}</div>
+          {{ end }}
+          {{ with .button }}
+          <a class="home-timeline-link" href="{{ .url }}" target="_blank" rel="noopener">{{ .text }}</a>
+          {{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+  {{ end }}
+</div>

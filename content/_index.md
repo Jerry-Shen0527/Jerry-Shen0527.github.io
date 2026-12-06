@@ -190,12 +190,8 @@ sections:
       columns: '2'
        
 
-  - block: experience
+  - block: home-experience
     id: experience
-    content:
-      title: Experience
-    design:
-      columns: '0'
 
   # - block: cta-card
   #   id: contact

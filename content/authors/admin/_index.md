@@ -35,28 +35,32 @@ interests:
 education:
   - area: Ph.D. in Electrical and Computer Engineering
     institution: The University of Hong Kong
+    logo: organizations/hku.png
     date_start: 2024-11-01
     date_end: ''
     
   - area: M.S. in Applied Mathematics
     institution: University of Science and Technology of China
+    logo: organizations/ustc.png
     date_start: 2021-09-01
     date_end: 2024-06-30
   
   - area: B.S. in Physics, B.E. in Computer Science (Dual)
     institution: University of Science and Technology of China
+    logo: organizations/ustc.png
     date_start: 2017-09-01
     date_end: 2021-06-30
 
 work:
   - position: Research Intern
     company_name: 'LightSpeed Studio, Tencent Games (Project UP)'
+    logo: organizations/lightspeed.png
     date_start: 2026-10-01
 
   - position: Research Intern
     company_name: Tencent Games
     company_url: ''
-    company_logo: ''
+    logo: organizations/tencent-games.png
     date_start: 2023-07-01
     date_end: 2023-10-01
     summary: |
@@ -65,7 +69,8 @@ work:
   - position: Graphics Engineer Intern
     company_name: MiHoYo Co., Ltd.
     company_url: ''
-    company_logo: ''
+    logo: icons/brands/mihoyo.png
+    logo_on_dark: true
     date_start: 2022-01-10
     date_end: 2022-03-05
     summary: |

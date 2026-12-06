@@ -147,7 +147,7 @@ body:has(.academic-home) #nav-menu .nav-link:hover {
     height: 1rem;
 }
 
-.academic-home :is(.home-section-heading h2, .bio-text h2, #experience .w-full > h3) {
+.academic-home :is(.home-section-heading h2, .bio-text h2, .home-timeline h2) {
     margin: 0;
     color: var(--home-text);
     font-size: 1.4rem !important;
@@ -277,32 +277,28 @@ body:has(.academic-home) #nav-menu .nav-link:hover {
     text-decoration: underline;
 }
 
-.academic-home #experience .max-w-prose {
-    max-width: none;
-}
-
-.academic-home #experience .max-w-prose > .flex {
+.home-timeline-grid {
     display: grid;
     gap: 1.5rem;
-    width: 100%;
-    padding-inline: 0;
 }
 
-.academic-home #experience .w-full > h3 {
+.academic-home .home-timeline h2 {
     margin-bottom: 0.85rem;
 }
 
-.academic-home #experience ol.relative {
+.home-timeline-list {
     display: grid;
-    gap: 0.9rem;
-    border-color: var(--home-border);
+    gap: 0.85rem;
 }
 
-.academic-home #experience ol.relative > li {
-    margin-bottom: 0;
+.home-timeline-item {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: start;
 }
 
-.academic-home #experience ol.relative > li > h3 {
+.home-timeline-item h3 {
     margin-bottom: 0.2rem;
     color: var(--home-text);
     font-size: 1rem !important;
@@ -310,32 +306,39 @@ body:has(.academic-home) #nav-menu .nav-link:hover {
     line-height: 1.3;
 }
 
-.academic-home #experience ol.relative > li > :is(span.block, time) {
-    margin-bottom: 0;
+.home-timeline-item :is(p, .home-timeline-summary, .home-timeline-link) {
     color: var(--home-muted);
+    font-size: 0.875rem;
     line-height: 1.4;
 }
 
-.academic-home #experience ol.relative > li > .prose {
+.home-timeline-summary {
     margin-block: 0.25rem 0;
-    color: var(--home-muted);
-    font-size: 0.875rem;
-    line-height: 1.45;
 }
 
-.academic-home #experience ol.relative > li > .prose:empty {
-    display: none;
+.home-timeline-logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0.25rem;
+    border: 1px solid var(--home-border);
+    border-radius: 0.6rem;
+    background: #fff;
 }
 
-.academic-home #experience li > span:first-child {
-    background: var(--home-panel);
-    box-shadow: 0 0 0 4px var(--home-background);
+.home-timeline-logo-dark {
+    background: #202635;
 }
 
-.academic-home #experience li > span:first-child svg {
+.home-timeline-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-timeline-item .home-timeline-link {
     color: var(--home-accent);
-    width: 0.95rem;
-    height: 0.95rem;
+    text-decoration: underline;
 }
 
 body:has(.academic-home) .page-footer footer {
@@ -370,7 +373,7 @@ body:has(.academic-home) .page-footer footer {
         grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.7fr);
     }
 
-    .academic-home #experience .max-w-prose > .flex {
+    .home-timeline-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 2rem;
     }
